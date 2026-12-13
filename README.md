@@ -3,7 +3,7 @@
 **Osteoclast-specific Curriculum Learning for Automatic Segmentation Tasks**
 
 <p align="left">
-  <a href="https://github.com/yuvipaloozie/CHANA/actions/workflows/ci.yml">
+  <a href="https://github.com/yuvipaloozie/OCLAST/actions/workflows/ci.yml">
   <img alt="Python 3.10" src="https://img.shields.io/badge/Python-3.10-3776AB?style=for-the-badge&logo=python&logoColor=white" height="30">
   <img alt="TensorFlow 2.16.2" src="https://img.shields.io/badge/TensorFlow-2.16.2-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white" height="30">
   <img alt="Git LFS model weights" src="https://img.shields.io/badge/Model_Weights-Git_LFS-F64935?style=for-the-badge&logo=git&logoColor=white" height="30">
@@ -28,13 +28,16 @@ available.
 
 ## Workflow
 
-![OCLAST workflow: preprocessing, three segmentation architectures, domain curriculum, and held-out evaluation](paper/figures/figure_1_overview)
+![OCLAST workflow: preprocessing, three segmentation architectures, domain curriculum, and held-out evaluation](paper/figures/figure_1_overview.png)
 
+**Figure 1.** The original schematic labels the expert training set as 1,500 images.
+The [documented split](docs/REPRODUCIBILITY.md) comprises 1,629 expert training
+tiles, 281 validation tiles and 281 test tiles.
 
 Bright-field images are preprocessed and tiled to 512 × 512 pixels. The six
 registered models produce foreground probabilities, which are thresholded at
 `> 0.5`; hole filling and watershed then separate touching regions for counts
-and morphometry. The final overview panel is shown above. The reported
+and morphometry. The reported
 evaluation uses a fixed 281-image holdout, but the deposited records do not
 establish scan-, well-, or biological-replicate independence.
 
@@ -136,8 +139,8 @@ checkpoints.
 
 ```bash
 git lfs install
-git clone https://github.com/yuvipaloozie/CHANA.git
-cd CHANA
+git clone https://github.com/yuvipaloozie/OCLAST.git
+cd OCLAST
 git lfs pull
 
 conda env create -f environment/inference.yml
